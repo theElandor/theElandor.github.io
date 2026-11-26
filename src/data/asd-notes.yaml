@@ -1,7 +1,7 @@
 # Handwritten notes from the Algorithms and Data Structures course (2026), shown on /teaching/asd-2026/.
 # "image" is a file in public/media; a smaller copy with the same name in a "thumbs" folder next to it is used
 # for the previews when it exists. Pages are grouped by "topic" (order of the topics: see content.config.ts),
-# and keep the order of this file inside each topic. "featured: true" also shows the page in the carousel.
+# and keep the order of this file inside each topic. "featured: true" also shows the page on /teaching/ (the first six also on the home page).
 
 - title: Esercizi induzione (1/3)
   topic: Induction

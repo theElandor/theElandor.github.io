@@ -1,25 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import Sierpinski from '../components/Sierpinski.astro';
 ---
 <Base title="Not found">
-  <div class="wrap nf">
-    <p class="eyebrow">404</p>
-    <h1>This page fell into a hole.</h1>
-    <p>Like the middle of a Sierpiński triangle: there's nothing here, at any scale.</p>
-    <a class="btn primary" href="/">Back home</a>
+  <div class="wrap">
+    <h1>404 · Not found</h1>
+    <p>This page fell into a hole. Like the middle of a Sierpiński triangle: there's nothing here, at any scale.</p>
+    <Sierpinski depth={5} size={240} class="gasket" label="A Sierpiński triangle" />
+    <p><a href="/">Back to the home page</a></p>
   </div>
 </Base>
 
 <style>
-  .nf {
-    padding: 18vh var(--gutter) 10vh;
-  }
-  h1 {
-    font-size: clamp(2.2rem, 6vw, 4rem);
-    margin: 0 0 12px;
-  }
-  p:not(.eyebrow) {
-    color: var(--muted);
-    margin: 0 0 28px;
+  .wrap :global(.gasket) {
+    display: block;
+    color: var(--link);
+    margin: 1.6rem 0;
+    max-width: 100%;
+    height: auto;
   }
 </style>

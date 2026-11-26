@@ -5,16 +5,15 @@ import Article from '../layouts/Article.astro';
 const page = (await getEntry('pages', 'about'))!;
 const { Content } = await render(page);
 ---
-<Article title={page.data.title} eyebrow="Bio">
+<Article title={page.data.title}>
   <div class="about"><Content /></div>
 </Article>
 
 <style>
   .about :global(figure img) {
-    max-width: 340px;
+    max-width: 260px;
     width: 100%;
-    border-radius: 18px;
-    box-shadow: var(--shadow);
+    border: 1px solid var(--rule);
   }
   .about :global(pre) {
     width: fit-content;

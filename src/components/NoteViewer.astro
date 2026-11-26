@@ -5,8 +5,8 @@
 <dialog class="viewer" data-viewer aria-label="Handwritten note">
   <div class="bar">
     <p class="meta">
-      <span class="chip" data-v-topic></span>
-      <span class="count mono" data-v-count></span>
+      <span data-v-topic></span>
+      <span class="count" data-v-count></span>
     </p>
     <div class="actions">
       <a class="btn-icon" data-v-open target="_blank" rel="noopener" aria-label="Open the full image in a new tab" title="Open the full image">↗</a>
@@ -106,8 +106,9 @@
     margin: 0;
     padding: 0;
     border: 0;
-    background: #08080e;
-    color: #ececf3;
+    background: #1b1b1b;
+    color: #eee;
+    font-family: var(--serif);
     overflow: hidden;
   }
   .viewer[open] {
@@ -115,7 +116,7 @@
     grid-template-rows: auto 1fr auto;
   }
   .viewer::backdrop {
-    background: rgb(0 0 0 / 0.5);
+    background: rgb(0 0 0 / 0.6);
   }
   :global(html:has(.viewer[open])) {
     overflow: hidden;
@@ -126,22 +127,19 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 12px var(--gutter);
+    padding: 10px 20px;
+    border-bottom: 1px solid #333;
   }
   .meta {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    align-items: baseline;
+    gap: 12px;
     margin: 0;
     min-width: 0;
-  }
-  .meta .chip {
-    background: rgb(167 139 250 / 0.18);
-    color: #c4b5fd;
+    font-size: 0.9rem;
   }
   .count {
-    font-size: 0.8rem;
-    color: #8d8da3;
+    color: #9a9a9a;
   }
   .actions {
     display: flex;
@@ -151,22 +149,20 @@
   .nav {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid rgb(255 255 255 / 0.16);
-    background: rgb(255 255 255 / 0.06);
+    width: 36px;
+    height: 36px;
+    border: 1px solid #555;
+    background: #262626;
     color: inherit;
     font: inherit;
     font-size: 1rem;
     text-decoration: none;
     cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease;
   }
   .btn-icon:hover,
   .nav:hover {
-    background: rgb(255 255 255 / 0.14);
-    border-color: #a78bfa;
+    background: #eee;
+    color: #1b1b1b;
   }
 
   .stage {
@@ -179,10 +175,8 @@
   }
   .stage img {
     max-width: 100%;
-    max-height: calc(100dvh - 140px);
+    max-height: calc(100dvh - 130px);
     object-fit: contain;
-    border-radius: 6px;
-    box-shadow: 0 20px 60px -20px rgb(0 0 0 / 0.8);
     cursor: zoom-in;
     background: #fff;
   }
@@ -200,18 +194,18 @@
 
   .title {
     margin: 0;
-    padding: 12px var(--gutter) 18px;
+    padding: 10px 20px 16px;
     text-align: center;
-    font-family: var(--font-hand);
-    font-size: 1.2rem;
+    font-family: var(--hand);
+    font-size: 1.1rem;
   }
 
   .nav {
     position: absolute;
     top: 50%;
-    width: 48px;
-    height: 48px;
-    margin-top: -24px;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
   }
   .prev {
     left: 14px;
@@ -228,12 +222,12 @@
       top: auto;
       bottom: 10px;
       margin: 0;
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
     }
     .title {
       padding: 12px 64px 18px;
-      font-size: 1.05rem;
+      font-size: 1rem;
     }
   }
 </style>

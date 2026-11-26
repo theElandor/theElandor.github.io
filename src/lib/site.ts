@@ -22,7 +22,7 @@ export const nav = [
   { href: '/about/', label: 'About' },
 ];
 
-export const formatDate = (d: Date) =>
-  d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
+export const formatDate = (d: Date, { year = true } = {}) =>
+  d.toLocaleDateString('en-GB', { year: year ? 'numeric' : undefined, month: 'short', day: 'numeric' });
 
 export const readingTime = (body = '') => Math.max(1, Math.round(body.split(/\s+/).length / 220));

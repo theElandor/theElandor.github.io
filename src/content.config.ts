@@ -101,7 +101,7 @@ const asdNotes = defineCollection({
     title: z.string(),
     topic: z.enum(asdTopics),
     image: z.string(),
-    featured: z.boolean().default(false), // also shown in the carousel on /teaching/
+    featured: z.boolean().default(false), // also shown on /teaching/ (and the first six on the home page)
   }),
 });
 

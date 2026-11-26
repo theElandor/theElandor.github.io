@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { project: CollectionEntry<'projects'>['data'] }
+const { project: p } = Astro.props;
+---
+<li>
+  <span aria-hidden="true">{p.emoji ?? '•'}</span>
+  <span>
+    <a href={p.url} target="_blank" rel="noopener">{p.name}</a>{p.description && <> — {p.description}</>}
+    {p.report && <> [<a href={p.report}>report</a>]</>}
+    {p.post && <> [<a href={p.post}>blog post</a>]</>}
+  </span>
+</li>

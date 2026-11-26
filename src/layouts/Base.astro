@@ -7,10 +7,8 @@ import { site } from '../lib/site';
 interface Props {
   title?: string;
   description?: string;
-  /** Let the page draw edge-to-edge under a transparent header (home hero). */
-  bleed?: boolean;
 }
-const { title, description = site.tagline, bleed = false } = Astro.props;
+const { title, description = site.tagline } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -23,26 +21,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/excalifont/excalifont-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/index.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="theme-color" content="#09090f" />
-    <script is:inline>
-      (() => {
-        let t;
-        try { t = localStorage.getItem('theme'); } catch {}
-        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        document.documentElement.dataset.theme = t;
-      })();
-    </script>
+    <meta name="theme-color" content="#fdfcf8" />
   </head>
-  <body class:list={{ bleed }}>
+  <body>
     <a class="skip" href="#main">Skip to content</a>
-    <Header overlay={bleed} />
+    <Header />
     <main id="main">
       <slot />
     </main>
@@ -56,15 +45,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     left: -9999px;
     top: 8px;
     z-index: 100;
-    background: var(--text);
-    color: var(--bg);
-    padding: 8px 14px;
-    border-radius: 8px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 6px 12px;
   }
   .skip:focus {
     left: 8px;
   }
   main {
-    min-height: 70vh;
+    min-height: 60vh;
   }
 </style>

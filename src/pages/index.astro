@@ -1,265 +1,129 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Sierpinski from '../components/Sierpinski.astro';
 import PostRow from '../components/PostRow.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectItem from '../components/ProjectItem.astro';
 import Publication from '../components/Publication.astro';
 import { site } from '../lib/site';
-import { getPosts } from '../lib/content';
+import { getPosts, getAsdNotes } from '../lib/content';
 
-const posts = (await getPosts()).slice(0, 4);
+const posts = (await getPosts()).slice(0, 5);
 const featured = (await getCollection('projects')).filter((p) => p.data.featured);
 const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
 const notes = await getCollection('notes', (n) => !n.data.draft);
-
-const explore = [
-  { href: '/teaching/', label: 'Teaching', title: 'School slides', text: 'Teaching material I made for my YouTube channel and for teaching programming in high school.', glyph: '▲' },
-  { href: '/notes/', label: 'Archive', title: 'University notes', text: `${notes.length} courses of notes, written before LLMs. A historical document.`, glyph: '◢' },
-  { href: '/challenges/', label: 'Puzzle', title: 'Yet Another Python Challenge', text: 'The coding challenge I made for my students. Can you finish it?', glyph: '◣' },
-  { href: '/about/', label: 'Bio', title: 'About me', text: 'Who I am, what I believe in, and the books I keep coming back to.', glyph: '◤' },
-];
+const asd = await getAsdNotes();
+const pages = asd.notes.filter((n) => n.featured).slice(0, 6);
+const youtube = site.links.find((l) => l.label.toLowerCase().includes('youtube'));
+const PUBS_SHOWN = 5;
 ---
-<Base bleed>
-  <section class="hero">
-    <Sierpinski />
-    <div class="scrim" aria-hidden="true"></div>
-    <div class="wrap hero-inner">
-      <p class="eyebrow">{site.handle} · {site.location}</p>
+<Base>
+  <div class="wrap">
+    <section class="bio">
+      <img class="photo" src="/ox-hugo/profile.jpg" alt={`Photo of ${site.name}`} width="768" height="1024" />
       <h1>{site.name}</h1>
-      <p class="tagline">{site.tagline}</p>
-      <p class="intro">{site.intro}</p>
-      <div class="cta">
-        <a class="btn primary" href="/posts/">Read the blog</a>
-        <a class="btn" href="/publications/">Publications</a>
-        <a class="btn" href="/projects/">Projects</a>
-      </div>
-      <ul class="socials">
-        {site.links.map((l) => <li><a href={l.url} target="_blank" rel="me noopener">{l.label} ↗</a></li>)}
-      </ul>
-    </div>
-    <p class="caption mono" aria-hidden="true" data-fractal-caption>Sierpiński gasket · rendered live, per pixel</p>
-    <a class="scroll" href="#latest" aria-label="Scroll to content"><span></span></a>
-  </section>
+      <p class="tagline">{site.tagline}{site.location && <><br /><span class="muted">{site.location}</span></>}</p>
+      <p>{site.intro}</p>
+      <p class="links">
+        {site.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.url} target="_blank" rel="me noopener">{l.label}</a></>)}{' · '}<a href="/index.xml">RSS</a>
+      </p>
+    </section>
 
-  <section class="section wrap" id="latest">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Writing</p>
-        <h2>Latest posts</h2>
-      </div>
-      <a class="more" href="/posts/">All posts →</a>
-    </div>
-    <div>{posts.map((post) => <PostRow post={post} />)}</div>
-  </section>
+    <h2>Publications</h2>
+    <ul class="pubs">{pubs.slice(0, PUBS_SHOWN).map((p) => <Publication pub={p.data} />)}</ul>
+    {pubs.length > PUBS_SHOWN && <p class="more"><a href="/publications/">All publications →</a></p>}
 
-  <section class="section wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Research</p>
-        <h2>Publications</h2>
-      </div>
-      <a class="more" href="/publications/">All publications →</a>
-    </div>
-    <div>{pubs.slice(0, 3).map((p) => <Publication pub={p.data} />)}</div>
-  </section>
+    <h2>Recent posts</h2>
+    <ul class="dated">{posts.map((post) => <PostRow post={post} />)}</ul>
+    <p class="more"><a href="/posts/">All posts →</a></p>
 
-  <section class="section wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Building</p>
-        <h2>Featured projects</h2>
-      </div>
-      <a class="more" href="/projects/">All projects →</a>
-    </div>
-    <div class="grid">{featured.map((p) => <ProjectCard project={p.data} />)}</div>
-  </section>
+    <h2>Selected projects</h2>
+    <ul class="marked">{featured.map((p) => <ProjectItem project={p.data} />)}</ul>
+    <p class="more"><a href="/projects/">All projects →</a> (deep learning, puzzles, small educational tools)</p>
 
-  <section class="section wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Explore</p>
-        <h2>More from the archive</h2>
-      </div>
-    </div>
-    <div class="explore">
-      {explore.map((e) => (
-        <a class="card tile" href={e.href}>
-          <span class="glyph" aria-hidden="true">{e.glyph}</span>
-          <span class="eyebrow">{e.label}</span>
-          <h3>{e.title}</h3>
-          <p>{e.text}</p>
+    <h2>Teaching</h2>
+    <p>
+      I like teaching. Here are my <a href="/teaching/asd-2026/">handwritten notes</a> from the Algorithms and Data
+      Structures course ({asd.notes.length} pages, in Italian),{' '}
+      {youtube ? <a href={youtube.url} target="_blank" rel="noopener">videos</a> : 'videos'} on algorithms and deep learning,
+      and the slides I made for teaching programming in high school. Everything is on the <a href="/teaching/">teaching page</a>.
+    </p>
+    <div class="strip">
+      {pages.map((n) => (
+        <a href="/teaching/asd-2026/" class="sheet" title={n.title}>
+          <img src={n.thumb} alt={n.title} loading="lazy" decoding="async" width="420" height="560" />
         </a>
       ))}
     </div>
-  </section>
+
+    <h2>Elsewhere on this site</h2>
+    <ul class="marked">
+      <li><span aria-hidden="true">•</span><span><a href="/notes/">University notes</a> — {notes.length} courses of notes, written before LLMs. A historical archive.</span></li>
+      <li><span aria-hidden="true">•</span><span><a href="/challenges/">Yet Another Python Challenge</a> — the coding challenge I made for my students. Can you finish it?</span></li>
+      <li><span aria-hidden="true">•</span><span><a href="/about/">About me</a> — who I am, what I believe in, and the books I keep coming back to.</span></li>
+    </ul>
+  </div>
 </Base>
 
 <style>
-  .hero {
-    position: relative;
-    min-height: 100svh;
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-    background: #09090f;
-    isolation: isolate;
+  .bio {
+    display: flow-root;
+    padding-top: 0.6rem;
   }
-  :global([data-theme='light']) .hero {
-    background: #f9f8f5;
+  .photo {
+    float: right;
+    width: 170px;
+    margin: 1.4rem 0 0.8rem 1.6rem;
+    border: 1px solid var(--rule);
   }
-  .scrim {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      linear-gradient(to bottom, color-mix(in srgb, var(--bg) 70%, transparent) 0, transparent 140px),
-      linear-gradient(to right, color-mix(in srgb, var(--bg) 90%, transparent) 0%, color-mix(in srgb, var(--bg) 62%, transparent) 40%, transparent 68%),
-      linear-gradient(to top, var(--bg) 0%, transparent 28%);
-  }
-  @media (max-width: 800px) {
-    .scrim {
-      background:
-        linear-gradient(to bottom, color-mix(in srgb, var(--bg) 70%, transparent) 0, transparent 140px),
-        linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 85%, transparent) 45%, color-mix(in srgb, var(--bg) 35%, transparent) 75%);
-    }
-  }
-  .hero-inner {
-    position: relative;
-    z-index: 1;
-    padding-top: 120px;
-    padding-bottom: clamp(72px, 12vh, 128px);
-  }
-  .hero h1 {
-    font-size: clamp(3rem, 10vw, 7.2rem);
-    line-height: 0.95;
-    letter-spacing: -0.045em;
-    margin: 0;
-    font-weight: 650;
+  .bio h1 {
+    font-size: 2.4rem;
+    margin-top: 1.2rem;
+    margin-bottom: 0.2rem;
   }
   .tagline {
-    font-family: var(--font-display);
-    font-size: clamp(1.15rem, 2.4vw, 1.6rem);
-    margin: 18px 0 0;
-    background: linear-gradient(90deg, #a78bfa, #22d3ee 55%, #fbbf24);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    font-weight: 550;
-    width: fit-content;
+    margin-top: 0;
+    font-size: 1.05rem;
   }
-  :global([data-theme='light']) .tagline {
-    background-image: linear-gradient(90deg, #6d28d9, #0e7490 55%, #b45309);
+  .links {
+    font-size: 0.95rem;
   }
-  .intro {
-    max-width: 46ch;
-    color: var(--text-soft);
-    font-family: var(--font-hand);
-    font-size: clamp(1.2rem, 2vw, 1.4rem);
-    line-height: 1.45;
-    margin: 16px 0 0;
-  }
-  .cta {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 28px;
-  }
-  .socials {
+  .pubs {
     list-style: none;
+    margin: 0;
     padding: 0;
-    margin: 24px 0 0;
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
   }
-  .socials a {
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--muted);
-    text-decoration: none;
-  }
-  .socials a:hover {
-    color: var(--accent);
-  }
-  .caption {
-    position: absolute;
-    right: var(--gutter);
-    bottom: 22px;
-    margin: 0;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    opacity: 0.8;
-    z-index: 1;
-  }
-  .scroll {
-    position: absolute;
-    left: 50%;
-    bottom: 22px;
-    width: 22px;
-    height: 34px;
-    margin-left: -11px;
-    border: 1.5px solid var(--border-strong);
-    border-radius: 12px;
-    z-index: 1;
-  }
-  .scroll span {
-    position: absolute;
-    left: 50%;
-    top: 7px;
-    width: 3px;
-    height: 7px;
-    margin-left: -1.5px;
-    border-radius: 2px;
-    background: var(--text-soft);
-    animation: drip 1.8s ease-in-out infinite;
-  }
-  @keyframes drip {
-    0% { transform: translateY(0); opacity: 1; }
-    70% { transform: translateY(12px); opacity: 0; }
-    100% { transform: translateY(0); opacity: 0; }
-  }
-  @media (max-width: 700px) {
-    .caption,
-    .scroll {
-      display: none;
-    }
-  }
-
-  .explore {
+  .strip {
     display: grid;
-    gap: 18px;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
   }
-  .tile {
-    position: relative;
-    padding: 24px 22px;
+  .strip .sheet {
+    display: block;
+    aspect-ratio: 3 / 4;
     overflow: hidden;
+    border: 1px solid var(--rule);
+    background: #fff;
   }
-  .tile h3 {
-    margin: 0 0 8px;
-    font-size: 1.2rem;
+  .strip .sheet:hover {
+    border-color: var(--link);
+    outline: 1px solid var(--link);
   }
-  .tile p {
-    margin: 0;
-    color: var(--muted);
-    font-family: var(--font-hand);
-    font-size: 1.08rem;
-    line-height: 1.45;
+  .strip img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .glyph {
-    position: absolute;
-    right: -6px;
-    top: -18px;
-    font-size: 5.5rem;
-    line-height: 1;
-    color: var(--accent);
-    opacity: 0.08;
-    transition: opacity 0.2s ease, transform 0.3s ease;
-  }
-  .tile:hover .glyph {
-    opacity: 0.18;
-    transform: rotate(-8deg) scale(1.05);
+  @media (max-width: 600px) {
+    .photo {
+      width: 110px;
+      margin: 1.2rem 0 0.6rem 1rem;
+    }
+    .bio h1 {
+      font-size: 1.9rem;
+    }
+    .strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 </style>

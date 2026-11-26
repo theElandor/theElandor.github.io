@@ -30,8 +30,8 @@ const { Content, headings } = await render(post);
 >
   <Content />
   <nav slot="after" class="pager" aria-label="More posts">
-    {older ? <a class="card" href={`/posts/${older.id}/`}><span class="mono">← Older</span>{older.data.title}</a> : <span />}
-    {newer ? <a class="card right" href={`/posts/${newer.id}/`}><span class="mono">Newer →</span>{newer.data.title}</a> : <span />}
+    <p>{older && <>← Older: <a href={`/posts/${older.id}/`}>{older.data.title}</a></>}</p>
+    <p class="right">{newer && <>Newer: <a href={`/posts/${newer.id}/`}>{newer.data.title}</a> →</>}</p>
   </nav>
 </Article>
 
@@ -39,21 +39,14 @@ const { Content, headings } = await render(post);
   .pager {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    max-width: var(--prose);
-    margin-top: 64px;
+    gap: 0 24px;
+    margin-top: 2.5rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.95rem;
   }
-  .pager a {
-    padding: 18px 20px;
-    font-family: var(--font-display);
-    font-weight: 600;
-  }
-  .pager span.mono {
-    display: block;
-    font-size: 0.75rem;
-    color: var(--muted);
-    font-weight: 400;
-    margin-bottom: 4px;
+  .pager p {
+    margin: 0.3rem 0;
   }
   .right {
     text-align: right;
@@ -61,6 +54,9 @@ const { Content, headings } = await render(post);
   @media (max-width: 560px) {
     .pager {
       grid-template-columns: 1fr;
+    }
+    .right {
+      text-align: left;
     }
   }
 </style>

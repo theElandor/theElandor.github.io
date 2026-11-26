@@ -1,4 +1,4 @@
-# Teaching slides, shown in the carousel on /teaching/.
+# Teaching slides, listed by topic on /teaching/ (topics in order of first appearance).
 # "url" can point to a file in /public or anywhere on the web; "topic" is a small label that is also searchable.
 - title: La rappresentazione dei numeri
   topic: Numerical methods

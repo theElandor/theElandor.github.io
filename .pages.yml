@@ -104,7 +104,7 @@ content:
         options:
           values: [Induction, Complexity, Sorting & searching, Recursion, Lists, Trees, Graphs, Greedy algorithms, Disjoint sets, Dynamic programming]
       - { name: image, label: Photo of the page, type: image, required: true }
-      - { name: featured, label: Show in the carousel on /teaching/, type: boolean, default: false }
+      - { name: featured, label: Show on /teaching/ (first six also on the home page), type: boolean, default: false }
 
   - name: videos
     label: YouTube videos
