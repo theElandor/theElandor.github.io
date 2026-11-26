@@ -34,10 +34,12 @@
   emoji: 🎁
   url: https://github.com/theElandor/aoc2025
   category: Puzzles
+  featured: true
 - name: Advent of Code 2024
   emoji: 🎄
   url: https://github.com/theElandor/aoc2024
   category: Puzzles
+  featured: true
 - name: Codyssi 2025
   emoji: 🌊
   url: https://github.com/theElandor/codyssi2025
@@ -46,14 +48,17 @@
   emoji: 🦆
   url: https://github.com/theElandor/ec2026
   category: Puzzles
+  featured: true
 - name: Everybody Codes 2025
   emoji: 🦆
   url: https://github.com/theElandor/ec2025
   category: Puzzles
+  featured: true
 - name: Everybody Codes 2024
   emoji: 🦆
   url: https://github.com/theElandor/Everybody-Codes
   category: Puzzles
+  featured: true
 - name: Flip Flop 2025
   emoji: 🩴
   url: https://github.com/theElandor/flipflop2025
