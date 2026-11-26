@@ -25,7 +25,7 @@ Open a file on github.com and click the pencil icon. Commit, and the site redepl
 | What | File(s) |
 | --- | --- |
 | Blog posts | `src/content/posts/*.md` (one file per post) |
-| About, Challenge, HTB pages | `src/content/pages/*.md` |
+| About and Challenge pages | `src/content/pages/*.md` |
 | University notes (archive) | `src/content/notes/*.md` |
 | Projects | `src/data/projects.yaml` |
 | Publications | `src/data/publications.yaml` |

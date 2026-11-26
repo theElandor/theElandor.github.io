@@ -28,7 +28,7 @@ content:
       - { name: body, label: Content, type: rich-text, options: { format: markdown } }
 
   - name: pages
-    label: Pages (About, Challenge, HTB)
+    label: Pages (About, Challenge)
     type: collection
     path: src/content/pages
     format: yaml-frontmatter

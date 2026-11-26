@@ -36,4 +36,4 @@ Read other posts
 
 ---
 
-[← Hey, wake up, it's 2006](/posts/2006/) [HTB-Archetype →](/posts/archetype/)
+[← Hey, wake up, it's 2006](/posts/2006/)

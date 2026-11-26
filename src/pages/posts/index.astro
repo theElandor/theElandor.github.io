@@ -6,10 +6,10 @@ import { getPosts } from '../../lib/content';
 const posts = await getPosts();
 const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
 ---
-<Base title="Posts" description="Writing about algorithms, machine learning, security and life.">
+<Base title="Posts" description="Writing about algorithms, machine learning and life.">
   <div class="wrap">
     <h1>Posts</h1>
-    <p class="lede">Notes on algorithms, machine learning, security, and the occasional thought about life.</p>
+    <p class="lede">Notes on algorithms, machine learning, and the occasional thought about life.</p>
     {years.map((year) => (
       <section>
         <h2>{year}</h2>
