@@ -1,7 +1,7 @@
 ---
 title: "Agentic slop killed open-source"
 description: "On the role of open-source in the AI era"
-date: 2023-12-01
+date: 2026-12-01
 tags: ["AI"]
 ---
 ![MTG](/media/stream.jpg "MTG, Stream of Thoughts")
