@@ -30,6 +30,11 @@
   description: Gradient descent implementation done from scratch with numpy.
   url: https://github.com/theElandor/GradientDescent
   category: Deep Learning
+- name: Advent of Code 2026
+  emoji: ❄️
+  url: https://github.com/theElandor/aoc2026
+  category: Puzzles
+  featured: true
 - name: Advent of Code 2025
   emoji: 🎁
   url: https://github.com/theElandor/aoc2025
