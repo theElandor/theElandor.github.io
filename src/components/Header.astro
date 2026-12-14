@@ -1,5 +1,5 @@
 ---
-import Sierpinski from './Sierpinski.astro';
+import Tree from './Tree.astro';
 import { nav, site } from '../lib/site';
 
 const path = Astro.url.pathname;
@@ -9,7 +9,7 @@ const isActive = (href: string) => path === href || path.startsWith(href);
 <header class="site-header">
   <nav class="wrap bar" aria-label="Main">
     {!isHome && (
-      <a href="/" class="brand"><Sierpinski depth={2} size={20} />{site.name}</a>
+      <a href="/" class="brand"><Tree size={20} />{site.name}</a>
     )}
     <ul class="links">
       {nav.map((item) =>

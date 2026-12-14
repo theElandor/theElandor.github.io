@@ -1,0 +1,59 @@
+---
+// A static fractal tree: a short trunk that forks in two, and every branch forks again
+// until `depth` levels of branches. One stroked path per level, so branches get thinner
+// the higher they are. `size` is the height in pixels; the width follows from the shape.
+interface Props {
+  depth?: number;
+  size?: number;
+  label?: string;
+  class?: string;
+}
+const { depth = 4, size = 20, label, class: cls } = Astro.props;
+
+const ANGLE = (34 * Math.PI) / 180; // between a branch and its parent
+const SHRINK = 0.72; // a branch is this fraction of its parent's length...
+const THIN = 0.7; // ...and this fraction of its parent's width
+const TRUNK = 10.2; // trunk length
+const LEN = 12.24; // length of the first two branches
+const WIDTH = 8.5; // trunk width
+const r = (n: number) => +n.toFixed(2);
+
+const widths = Array.from({ length: depth + 1 }, (_, i) => WIDTH * THIN ** i);
+const levels = Array.from({ length: depth + 1 }, () => '');
+// Bounding box of the strokes (round caps reach half a width past each end).
+let minX = -WIDTH / 2, maxX = WIDTH / 2, minY = -TRUNK, maxY = WIDTH / 2;
+const fit = (x: number, y: number, w: number) => {
+  minX = Math.min(minX, x - w / 2);
+  maxX = Math.max(maxX, x + w / 2);
+  minY = Math.min(minY, y - w / 2);
+};
+
+levels[0] = `M0 0V${-TRUNK}`;
+const grow = (x: number, y: number, angle: number, len: number, level: number) => {
+  const x2 = x + len * Math.sin(angle);
+  const y2 = y - len * Math.cos(angle);
+  levels[level] += `M${r(x)} ${r(y)}L${r(x2)} ${r(y2)}`;
+  fit(x2, y2, widths[level]);
+  if (level === depth) return;
+  grow(x2, y2, angle - ANGLE, len * SHRINK, level + 1);
+  grow(x2, y2, angle + ANGLE, len * SHRINK, level + 1);
+};
+if (depth > 0) {
+  grow(0, -TRUNK, -ANGLE, LEN, 1);
+  grow(0, -TRUNK, ANGLE, LEN, 1);
+}
+const w = maxX - minX;
+const h = maxY - minY;
+---
+<svg
+  class={cls}
+  viewBox={`${r(minX)} ${r(minY)} ${r(w)} ${r(h)}`}
+  width={r((size * w) / h)}
+  height={size}
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>{levels.map((d, i) => <path stroke-width={r(widths[i])} d={d} />)}</svg>
